@@ -1,71 +1,95 @@
-# ⚡ Subly — Abonelik Takip Uygulaması
+# Subly — Evinizin Dijital Hafızası
 
-Tüm dijital aboneliklerini tek bir panelden yönet, ödeme takvimini takip et, harcamalarını analiz et.
+Subly; evdeki ürünleri, belgeleri, garantileri, bakım geçmişini, faturaları ve abonelikleri tek bir sade hafızada toplar.
 
-## Özellikler
+## Mevcut durum
 
-- 📊 **Dashboard** — Aylık/yıllık toplam harcama özeti
-- 📅 **Ödeme Takvimi** — Hangi gün hangi abonelik yenileniyor
-- 💰 **Çoklu Para Birimi** — TRY, USD, EUR desteği
-- 🔐 **Supabase Auth** — Google OAuth ile güvenli giriş
-- 📱 **Responsive** — Mobil uyumlu tasarım
-- 🌍 **Çoklu Dil** — Türkçe, İngilizce, İspanyolca
+Bu sürüm Supabase Auth, PostgreSQL ve özel Storage ile çalışan mobil öncelikli bir MVP'dir. Supabase ortam değişkenleri yoksa yalnızca geliştirme amacıyla yerel demo moduna geçer. Türkçe, İngilizce ve İspanyolca desteklenir; tarayıcı dili otomatik algılanır.
 
-## Kurulum
+### Çalışan özellikler
 
-### Gereksinimler
-- Node.js 18+
-- Supabase hesabı
+- Birden fazla ev ve evler arasında kayıt taşıma
+- Ürün pasaportu, garanti, belge ve bakım geçmişi
+- Fatura, abonelik, tekrarlayan ödeme ve ödeme geçmişi
+- TRY, USD ve EUR tutarlarını birbirine karıştırmadan gösterme
+- Yaklaşan ve geciken işlem gündemi
+- JSON yedekleme/geri yükleme ve CSV envanter
+- Mobil alt navigasyon ve erişilebilir form pencereleri
+- Production ortamında ana ekrana kurulabilen PWA kabuğu
+- PWA, bildirim, giriş ve uygulama başlığında tutarlı Subly marka simgesi
+- Güvenli Supabase istemci anahtarı kontrolü
 
-### Adımlar
+### Henüz canlı olmayan özellikler
 
-1. Bağımlılıkları yükle:
-   ```bash
-   npm install
-   ```
+- Aile daveti ve gerçek zamanlı paylaşım
+- Push/e-posta bildirimlerinin gönderilmesi
+- OCR/AI ile belge okuma
 
-2. `.env` dosyası oluştur:
-   ```bash
-   cp .env.example .env
-   ```
-   Supabase Dashboard'dan **Project URL** ve **anon key** bilgilerini `.env` dosyasına ekle.
+## Yerel kurulum
 
-3. Supabase'de tabloyu oluştur:
-   `supabase/migrations/20240101000000_init_schema.sql` dosyasındaki SQL'i Supabase SQL Editor'da çalıştır.
+Gereksinim: Node.js 22 veya üzeri.
 
-4. Uygulamayı başlat:
-   ```bash
-   npm run dev
-   ```
-
-## Teknolojiler
-
-| Teknoloji | Kullanım |
-|-----------|----------|
-| React 19 | UI Framework |
-| Vite | Build Tool |
-| Supabase | Auth & Database |
-| TailwindCSS 4 | Styling |
-| Framer Motion | Animasyonlar |
-| Recharts | Grafikler |
-| Lucide React | İkonlar |
-
-## Proje Yapısı
-
-```
-src/
-├── components/
-│   ├── Auth.tsx          # Giriş ekranı
-│   ├── Dashboard.tsx     # Ana panel
-│   └── CalendarWidget.tsx # Ödeme takvimi
-├── lib/
-│   └── supabase.ts       # Supabase client
-├── types.ts              # TypeScript tipleri
-├── index.css             # Global stiller
-├── App.tsx               # Root component
-└── main.tsx              # Entry point
+```bash
+npm install
+npm run dev
 ```
 
-## Lisans
+Varsayılan adres `http://localhost:3000` olur. Farklı bir port kullanılıyorsa terminalde gösterilen adres açılmalıdır.
 
-MIT
+Kontroller:
+
+```bash
+npm run lint
+npm run test
+npm run build
+npm audit
+```
+
+## Supabase hazırlığı
+
+Canlı Supabase projesi bağlanmadan önce `.env.example` dosyası `.env` olarak kopyalanır. Yalnız publishable key kullanılmalıdır; secret veya `service_role` anahtarı frontend'e konulmaz.
+
+Gerçek şema taslağı [supabase/migrations](supabase/migrations) içindeki `digital_home_memory` migration'ıdır. Şema; household üyelikleri, owner/editor/viewer rolleri, ürünler, belgeler, bakım, faturalar, ödeme geçmişi, abonelikler, bildirim teslimatları, RLS politikaları ve özel Storage bucket'ı içerir.
+
+Migration'lar canlı `subly` Supabase projesine uygulanmıştır. Tüm uygulama tablolarında RLS açıktır, anonim tablo erişimi kapalıdır ve belgeler private `asset-documents` bucket'ında saklanır.
+
+Canlıya çıkmadan önce Supabase panelinde şu ayarlar tamamlanmalıdır:
+
+- Authentication → URL Configuration altında Site URL `https://setsubly.com`, yönlendirme adresleri `https://setsubly.com/**` ve yerel geliştirme için `http://localhost:3000/**` ile `http://localhost:3003/**` olmalıdır.
+- Authentication → Sign In / Providers → Email bölümünde sızdırılmış parola koruması etkinleştirilmelidir.
+- Authentication → Sign In / Providers → Google bölümüne Google Cloud Web Client ID ve Client Secret girilmelidir. Google tarafındaki yetkili yönlendirme adresi `https://rchiunaarctxbhkeowqd.supabase.co/auth/v1/callback`; yetkili kaynaklar `http://localhost:3003` ve `https://setsubly.com` olmalıdır.
+- Gerçek kullanıcılara doğrulama ve şifre yenileme e-postası göndermek için Authentication → Email → SMTP Settings altında özel SMTP kurulmalıdır. Gönderici alan adı doğrulanmadan e-posta teslimatı güvenilir kabul edilmemelidir.
+
+Varsayılan Supabase e-posta servisi yalnızca geliştirme ve sınırlı test içindir. Üretimde özel SMTP olmadan “hesap oluştur” akışı tamamlanmış sayılmaz.
+
+### Yayın öncesi e-posta kontrol listesi
+
+Resend üzerinde `auth.setsubly.com` alan adı ve yalnızca gönderim yetkili `Subly Supabase SMTP` anahtarı hazırlanmıştır. Anahtar repoya veya `.env` dosyasına yazılmaz. Cloudflare erişimi sonraya bırakıldığı için aşağıdaki DNS adımları hâlâ beklemektedir:
+
+- Resend panelindeki DKIM kaydını `resend._domainkey.auth` TXT kaydı olarak ekle.
+- `send.auth` için MX kaydını `feedback-smtp.ap-northeast-1.amazonses.com` hedefine, öncelik `10` ile ekle.
+- `send.auth` için `v=spf1 include:amazonses.com ~all` TXT kaydını ekle.
+- İsteğe bağlı fakat önerilen `_dmarc` TXT kaydı: `v=DMARC1; p=none;`.
+- Resend alan adını **Verified** durumuna getir; ardından Supabase özel SMTP'yi `smtp.resend.com`, port `587`, kullanıcı `resend`, gönderici `no-reply@auth.setsubly.com` ve ad `Subly` ile etkinleştir.
+- Gerçek bir kayıt, doğrulama ve şifre sıfırlama e-postasını uçtan uca test et.
+
+Cloudflare/DNS tamamlanmadan Google ile giriş ve uygulamanın ana işlevleri kullanılabilir. Ancak genel kullanıcılara doğrulama ve şifre sıfırlama e-postası gönderen e-posta/parola akışı canlıya hazır kabul edilmez.
+
+## Teknik yapı
+
+- Vite + React 19 + TypeScript
+- Tailwind CSS 4
+- Motion
+- Lucide React
+- Supabase JS ve Supabase CLI
+- Node test runner
+
+PWA service worker yalnız aynı origin'deki uygulama kabuğunu ve statik dosyaları önbelleğe alır. Supabase, kimlik doğrulama, belge ve diğer kullanıcı verisi istekleri service worker önbelleğine alınmaz. Arka planda gerçek Web Push gönderimi henüz canlı değildir; bunun için VAPID anahtarları, kullanıcı abonelik tablosu ve sunucu tarafı zamanlanmış gönderim gerekir.
+
+## Güvenlik
+
+- `.env` commit edilmez.
+- Frontend secret veya `service_role` anahtarı kabul etmez.
+- Belgeler canlı aşamada private Storage bucket'ında tutulur.
+- Public tablolarda RLS ve household üyelik kontrolü zorunludur.
+- Kullanıcı verileri için dışa aktarma ve silme akışları korunmalıdır.

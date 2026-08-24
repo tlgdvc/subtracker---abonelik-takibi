@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://setsubly.com/tr</loc>
+    <lastmod>2026-08-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://setsubly.com/tr" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://setsubly.com/en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://setsubly.com/es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://setsubly.com/tr" />
+  </url>
+  <url>
+    <loc>https://setsubly.com/en</loc>
+    <lastmod>2026-08-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://setsubly.com/tr" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://setsubly.com/en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://setsubly.com/es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://setsubly.com/tr" />
+  </url>
+  <url>
+    <loc>https://setsubly.com/es</loc>
+    <lastmod>2026-08-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://setsubly.com/tr" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://setsubly.com/en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://setsubly.com/es" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://setsubly.com/tr" />
+  </url>
+  <url><loc>https://setsubly.com/tr/ev-envanteri</loc><lastmod>2026-08-06</lastmod><xhtml:link rel="alternate" hreflang="tr" href="https://setsubly.com/tr/ev-envanteri" /><xhtml:link rel="alternate" hreflang="en" href="https://setsubly.com/en/home-inventory" /><xhtml:link rel="alternate" hreflang="es" href="https://setsubly.com/es/inventario-hogar" /><xhtml:link rel="alternate" hreflang="x-default" href="https://setsubly.com/en/home-inventory" /></url>
+  <url><loc>https://setsubly.com/en/home-inventory</loc><lastmod>2026-08-06</lastmod><xhtml:link rel="alternate" hreflang="tr" href="https://setsubly.com/tr/ev-envanteri" /><xhtml:link rel="alternate" hreflang="en" href="https://setsubly.com/en/home-inventory" /><xhtml:link rel="alternate" hreflang="es" href="https://setsubly.com/es/inventario-hogar" /><xhtml:link rel="alternate" hreflang="x-default" href="https://setsubly.com/en/home-inventory" /></url>
+  <url><loc>https://setsubly.com/es/inventario-hogar</loc><lastmod>2026-08-06</lastmod><xhtml:link rel="alternate" hreflang="tr" href="https://setsubly.com/tr/ev-envanteri" /><xhtml:link rel="alternate" hreflang="en" href="https://setsubly.com/en/home-inventory" /><xhtml:link rel="alternate" hreflang="es" href="https://setsubly.com/es/inventario-hogar" /><xhtml:link rel="alternate" hreflang="x-default" href="https://setsubly.com/en/home-inventory" /></url>
+  <url><loc>https://setsubly.com/tr/garanti-takibi</loc><lastmod>2026-08-06</lastmod><xhtml:link rel="alternate" hreflang="tr" href="https://setsubly.com/tr/garanti-takibi" /><xhtml:link rel="alternate" hreflang="en" href="https://setsubly.com/en/warranty-tracker" /><xhtml:link rel="alternate" hreflang="es" href="https://setsubly.com/es/control-garantias" /><xhtml:link rel="alternate" hreflang="x-default" href="https://setsubly.com/en/warranty-tracker" /></url>
+  <url><loc>https://setsubly.com/en/warranty-tracker</loc><lastmod>2026-08-06</lastmod><xhtml:link rel="alternate" hreflang="tr" href="https://setsubly.com/tr/garanti-takibi" /><xhtml:link rel="alternate" hreflang="en" href="https://setsubly.com/en/warranty-tracker" /><xhtml:link rel="alternate" hreflang="es" href="https://setsubly.com/es/control-garantias" /><xhtml:link rel="alternate" hreflang="x-default" href="https://setsubly.com/en/warranty-tracker" /></url>
+  <url><loc>https://setsubly.com/es/control-garantias</loc><lastmod>2026-08-06</lastmod><xhtml:link rel="alternate" hreflang="tr" href="https://setsubly.com/tr/garanti-takibi" /><xhtml:link rel="alternate" hreflang="en" href="https://setsubly.com/en/warranty-tracker" /><xhtml:link rel="alternate" hreflang="es" href="https://setsubly.com/es/control-garantias" /><xhtml:link rel="alternate" hreflang="x-default" href="https://setsubly.com/en/warranty-tracker" /></url>
+</urlset>

@@ -1,0 +1,19 @@
+{
+  "name": "Subly — Evinizin Dijital Hafızası",
+  "short_name": "Subly",
+  "description": "Ürün, garanti, bakım, fatura ve aboneliklerinizi tek yerde takip edin.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "lang": "tr",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "categories": ["utilities", "productivity", "lifestyle"],
+  "background_color": "#f5f6f8",
+  "theme_color": "#0f172a",
+  "icons": [
+    { "src": "/icons/subly-app-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/subly-app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/subly-app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
